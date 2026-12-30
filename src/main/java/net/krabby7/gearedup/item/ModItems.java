@@ -1,0 +1,48 @@
+package net.krabby7.gearedup.item;
+
+import net.krabby7.gearedup.GearedUp;
+import net.krabby7.gearedup.item.custom.HammerItem;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.item.*;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.List;
+
+public class ModItems {
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(GearedUp.MOD_ID);
+
+
+    public static final DeferredItem<Item> WOODEN_HAMMER = ITEMS.register("wooden_hammer",
+            () -> new HammerItem(Tiers.WOOD,
+                    new Item.Properties().attributes(PickaxeItem.createAttributes(Tiers.WOOD, 8, -3.3f))));
+
+    public static final DeferredItem<Item> STONE_HAMMER = ITEMS.register("stone_hammer",
+            () -> new HammerItem(Tiers.STONE,
+                    new Item.Properties().attributes(PickaxeItem.createAttributes(Tiers.STONE, 8, -3.3f))));
+
+    public static final DeferredItem<Item> IRON_HAMMER = ITEMS.register("iron_hammer",
+            () -> new HammerItem(Tiers.IRON,
+                    new Item.Properties().attributes(PickaxeItem.createAttributes(Tiers.IRON, 8, -3.3f))));
+
+    public static final DeferredItem<Item> GOLDEN_HAMMER = ITEMS.register("golden_hammer",
+            () -> new HammerItem(Tiers.GOLD,
+                    new Item.Properties().attributes(PickaxeItem.createAttributes(Tiers.GOLD, 8, -3.3f))));
+
+    public static final DeferredItem<Item> DIAMOND_HAMMER = ITEMS.register("diamond_hammer",
+            () -> new HammerItem(Tiers.DIAMOND,
+                    new Item.Properties().attributes(PickaxeItem.createAttributes(Tiers.DIAMOND, 8, -3.3f))));
+
+    public static final DeferredItem<Item> NETHERITE_HAMMER = ITEMS.register("netherite_hammer",
+            () -> new HammerItem(Tiers.NETHERITE,
+                    new Item.Properties().attributes(PickaxeItem.createAttributes(Tiers.NETHERITE, 8, -3.3f))));
+
+
+
+    public static void register(IEventBus eventBus) {
+        ITEMS.register(eventBus);
+    }
+}
