@@ -6,5 +6,12 @@
   "item.gearedup.iron_hammer": "Iron Hammer",
   "item.gearedup.golden_hammer": "Golden Hammer",
   "item.gearedup.diamond_hammer": "Diamond Hammer",
-  "item.gearedup.netherite_hammer": "Netherite Hammer"
+  "item.gearedup.netherite_hammer": "Netherite Hammer",
+
+  "item.gearedup.wooden_scythe": "Wooden Scythe",
+  "item.gearedup.stone_scythe": "Stone Scythe",
+  "item.gearedup.iron_scythe": "Iron Scythe",
+  "item.gearedup.golden_scythe": "Golden Scythe",
+  "item.gearedup.diamond_scythe": "Diamond Scythe",
+  "item.gearedup.netherite_scythe": "Netherite Scythe"
 }

@@ -2,6 +2,7 @@ package net.krabby7.gearedup.item;
 
 import net.krabby7.gearedup.GearedUp;
 import net.krabby7.gearedup.item.custom.HammerItem;
+import net.krabby7.gearedup.item.custom.ScytheItem;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffects;
@@ -40,6 +41,30 @@ public class ModItems {
             () -> new HammerItem(Tiers.NETHERITE,
                     new Item.Properties().attributes(PickaxeItem.createAttributes(Tiers.NETHERITE, 8, -3.3f))));
 
+
+    public static final DeferredItem<Item> WOODEN_SCYTHE = ITEMS.register("wooden_scythe",
+            () -> new ScytheItem(Tiers.WOOD,
+                    new Item.Properties().attributes(ScytheItem.createAttributes(Tiers.WOOD, 5, -2.8f))));
+
+    public static final DeferredItem<Item> STONE_SCYTHE = ITEMS.register("stone_scythe",
+            () -> new ScytheItem(Tiers.STONE,
+                    new Item.Properties().attributes(ScytheItem.createAttributes(Tiers.STONE, 5, -2.8f))));
+
+    public static final DeferredItem<Item> IRON_SCYTHE = ITEMS.register("iron_scythe",
+            () -> new ScytheItem(Tiers.IRON,
+                    new Item.Properties().attributes(ScytheItem.createAttributes(Tiers.IRON, 5, -2.8f))));
+
+    public static final DeferredItem<Item> GOLDEN_SCYTHE = ITEMS.register("golden_scythe",
+            () -> new ScytheItem(Tiers.GOLD,
+                    new Item.Properties().attributes(ScytheItem.createAttributes(Tiers.GOLD, 5, -2.8f))));
+
+    public static final DeferredItem<Item> DIAMOND_SCYTHE = ITEMS.register("diamond_scythe",
+            () -> new ScytheItem(Tiers.DIAMOND,
+                    new Item.Properties().attributes(ScytheItem.createAttributes(Tiers.DIAMOND, 5, -2.8f))));
+
+    public static final DeferredItem<Item> NETHERITE_SCYTHE = ITEMS.register("netherite_scythe",
+            () -> new ScytheItem(Tiers.NETHERITE,
+                    new Item.Properties().attributes(ScytheItem.createAttributes(Tiers.NETHERITE, 5, -2.8f))));
 
 
     public static void register(IEventBus eventBus) {
