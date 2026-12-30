@@ -31,6 +31,14 @@ public class ModCreativeModeTabs {
             pOutput.accept(ModItems.GOLDEN_HAMMER);
             pOutput.accept(ModItems.DIAMOND_HAMMER);
             pOutput.accept(ModItems.NETHERITE_HAMMER);
+
+            pOutput.accept(ModItems.WOODEN_SCYTHE);
+            pOutput.accept(ModItems.STONE_SCYTHE);
+            pOutput.accept(ModItems.IRON_SCYTHE);
+            pOutput.accept(ModItems.GOLDEN_SCYTHE);
+            pOutput.accept(ModItems.DIAMOND_SCYTHE);
+            pOutput.accept(ModItems.NETHERITE_SCYTHE);
+
         }).build());
     }
 }
