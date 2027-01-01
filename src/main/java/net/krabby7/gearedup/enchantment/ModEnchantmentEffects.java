@@ -3,6 +3,7 @@ package net.krabby7.gearedup.enchantment;
 import com.mojang.serialization.MapCodec;
 import net.krabby7.gearedup.GearedUp;
 import net.krabby7.gearedup.enchantment.custom.DemolishingEnchantmentEffect;
+import net.krabby7.gearedup.enchantment.custom.PulverizingEnchantmentEffect;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.effects.EnchantmentAttributeEffect;
@@ -19,6 +20,10 @@ public class ModEnchantmentEffects {
 
     public static final Supplier<MapCodec<? extends EnchantmentValueEffect>> DEMOLISHING =
             registerEnchantmentEffect("demolishing", DemolishingEnchantmentEffect.CODEC);
+
+    public static final Supplier<MapCodec<? extends EnchantmentValueEffect>> PULVERIZING =
+            registerEnchantmentEffect("pulverizing", PulverizingEnchantmentEffect.CODEC);
+
 
     private static Supplier<MapCodec<? extends EnchantmentValueEffect>> registerEnchantmentEffect(String name,
                                                                                                    MapCodec<? extends EnchantmentValueEffect> codec) {

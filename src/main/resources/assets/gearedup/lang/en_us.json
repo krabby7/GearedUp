@@ -4,6 +4,9 @@
   "enchantment.gearedup.demolishing": "Demolishing",
   "enchantment.gearedup.demolishing.desc": "Increases the radius of blocks broken",
 
+  "enchantment.gearedup.pulverizing": "Pulverizing",
+  "enchantment.gearedup.pulverizing.desc": "Converts stone and sediments into smaller finer forms",
+
 
   "item.gearedup.wooden_hammer": "Wooden Hammer",
   "item.gearedup.stone_hammer": "Stone Hammer",
