@@ -17,6 +17,9 @@ public class ModEnchantments {
     public static final ResourceKey<Enchantment> DEMOLISHING = ResourceKey.create(Registries.ENCHANTMENT,
             ResourceLocation.fromNamespaceAndPath(GearedUp.MOD_ID, "demolishing"));
 
+    public static final ResourceKey<Enchantment> PULVERIZING = ResourceKey.create(Registries.ENCHANTMENT,
+            ResourceLocation.fromNamespaceAndPath(GearedUp.MOD_ID, "pulverizing"));
+
     public static void bootstrap(BootstrapContext<Enchantment> context) {
         var enchantment = context.lookup(Registries.ENCHANTMENT);
         var items = context.lookup(Registries.ITEM);
@@ -26,6 +29,12 @@ public class ModEnchantments {
                         Enchantment.dynamicCost(15, 8), Enchantment.dynamicCost(65, 8), 3, EquipmentSlotGroup.MAINHAND))
                 .exclusiveWith(enchantment.getOrThrow(ModTags.Enchantments.MULTIBLOCK_TOOL_EXCLUSIVE))
                 );
+
+        register(context, PULVERIZING, Enchantment.enchantment(Enchantment.definition(items.getOrThrow(ModTags.Items.HAMMERS),
+                        items.getOrThrow(ModTags.Items.HAMMERS), 1, 1,
+                        Enchantment.dynamicCost(15, 8), Enchantment.dynamicCost(65, 8), 3, EquipmentSlotGroup.MAINHAND))
+                .exclusiveWith(enchantment.getOrThrow(EnchantmentTags.MINING_EXCLUSIVE))
+        );
     }
 
     private static void register(BootstrapContext<Enchantment> context, ResourceKey<Enchantment> key, Enchantment.Builder builder) {
