@@ -1,6 +1,10 @@
 {
   "itemGroup.gearedup.gearedup_tab": "Geared Up",
 
+  "enchantment.gearedup.demolishing": "Demolishing",
+  "enchantment.gearedup.demolishing.desc": "Increases the radius of blocks broken",
+
+
   "item.gearedup.wooden_hammer": "Wooden Hammer",
   "item.gearedup.stone_hammer": "Stone Hammer",
   "item.gearedup.iron_hammer": "Iron Hammer",

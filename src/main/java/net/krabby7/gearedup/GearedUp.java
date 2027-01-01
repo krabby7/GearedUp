@@ -1,5 +1,8 @@
 package net.krabby7.gearedup;
 
+import net.krabby7.gearedup.component.ModDataComponents;
+import net.krabby7.gearedup.enchantment.ModEnchantmentEffects;
+import net.krabby7.gearedup.enchantment.ModEnchantments;
 import net.krabby7.gearedup.item.ModCreativeModeTabs;
 import net.krabby7.gearedup.item.ModItems;
 import org.slf4j.Logger;
@@ -29,6 +32,8 @@ public class GearedUp {
         modEventBus.addListener(this::commonSetup);
         ModItems.register(modEventBus);
         ModCreativeModeTabs.register(modEventBus);
+        ModDataComponents.register(modEventBus);
+        ModEnchantmentEffects.register(modEventBus);
         NeoForge.EVENT_BUS.register(this);
         modEventBus.addListener(this::addCreative);
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
