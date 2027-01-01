@@ -1,0 +1,22 @@
+{
+  "anvil_cost": 3,
+  "description": {
+    "translate": "enchantment.gearedup.demolishing"
+  },
+  "exclusive_set": "#gearedup:multiblock_tool_exclusive",
+  "max_cost": {
+    "base": 65,
+    "per_level_above_first": 8
+  },
+  "max_level": 1,
+  "min_cost": {
+    "base": 15,
+    "per_level_above_first": 8
+  },
+  "primary_items": "#gearedup:multiblock_tools",
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#gearedup:multiblock_tools",
+  "weight": 2
+}
