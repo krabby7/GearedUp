@@ -1,24 +1,38 @@
 package net.krabby7.gearedup.event;
 
+import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import net.krabby7.gearedup.GearedUp;
 import net.krabby7.gearedup.enchantment.ModEnchantments;
+import net.krabby7.gearedup.item.ModItems;
 import net.krabby7.gearedup.item.custom.HammerItem;
 import net.krabby7.gearedup.item.custom.ScytheItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.npc.VillagerProfession;
+import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.item.trading.ItemCost;
+import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.village.VillagerTradesEvent;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @EventBusSubscriber
@@ -197,6 +211,40 @@ public class ModEvents {
                 serverPlayer.gameMode.destroyBlock(pos);
                 HARVESTED_BLOCKS.remove(pos);
             }
+        }
+    }
+
+    @SubscribeEvent
+    public static void addCustomTrades(VillagerTradesEvent event) {
+        if(event.getType() == VillagerProfession.TOOLSMITH) {
+            Int2ObjectMap<List<VillagerTrades.ItemListing>> trades = event.getTrades();
+
+            trades.get(1).add((pTrader, pRandom) -> new MerchantOffer(
+                    new ItemCost(Items.EMERALD, 1),
+                    new ItemStack(ModItems.STONE_HAMMER.get(), 1), 12, 1, 0.2f
+            ));
+
+            trades.get(1).add((pTrader, pRandom) -> new MerchantOffer(
+                    new ItemCost(Items.EMERALD, 1),
+                    new ItemStack(ModItems.STONE_MATTOCK.get(), 1), 12, 1, 0.2f
+            ));
+
+            trades.get(1).add((pTrader, pRandom) -> new MerchantOffer(
+                    new ItemCost(Items.EMERALD, 1),
+                    new ItemStack(ModItems.STONE_SCYTHE.get(), 1), 12, 1, 0.2f
+            ));
+
+            trades.get(3).add((pTrader, pRandom) -> new VillagerTrades.EnchantedItemForEmeralds(ModItems.IRON_MATTOCK.get(), 3, 3, 10, 0.2f).getOffer(pTrader, pRandom));
+
+            trades.get(3).add((pTrader, pRandom) -> new VillagerTrades.EnchantedItemForEmeralds(ModItems.IRON_HAMMER.get(), 4, 3, 10, 0.2f).getOffer(pTrader, pRandom));
+
+            trades.get(3).add((pTrader, pRandom) -> new VillagerTrades.EnchantedItemForEmeralds(ModItems.IRON_SCYTHE.get(), 3, 3, 10, 0.2f).getOffer(pTrader, pRandom));
+
+            trades.get(4).add((pTrader, pRandom) -> new VillagerTrades.EnchantedItemForEmeralds(ModItems.DIAMOND_MATTOCK.get(), 12, 3, 15, 0.2f).getOffer(pTrader, pRandom));
+
+            trades.get(4).add((pTrader, pRandom) -> new VillagerTrades.EnchantedItemForEmeralds(ModItems.DIAMOND_SCYTHE.get(), 13, 3, 15, 0.2f).getOffer(pTrader, pRandom));
+
+            trades.get(5).add((pTrader, pRandom) -> new VillagerTrades.EnchantedItemForEmeralds(ModItems.DIAMOND_HAMMER.get(), 15, 3, 30, 0.2f).getOffer(pTrader, pRandom));
         }
     }
 }
