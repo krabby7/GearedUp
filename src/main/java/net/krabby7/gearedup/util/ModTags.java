@@ -16,9 +16,18 @@ public class ModTags {
         public static final TagKey<Item> MULTIBLOCK_TOOLS = createTag("multiblock_tools");
         public static final TagKey<Item> HAMMERS = createTag("hammers");
         public static final TagKey<Item> SCYTHES = createTag("scythes");
+        public static final TagKey<Item> MATTOCKS = createTag("mattocks");
 
         private static TagKey<Item> createTag(String name) {
             return ItemTags.create(ResourceLocation.fromNamespaceAndPath(GearedUp.MOD_ID, name));
+        }
+    }
+
+    public static class Blocks {
+        public static final TagKey<Block> MINEABLE_WITH_MATTOCK = createTag("mineable/mattock");
+
+        private static TagKey<Block> createTag(String name) {
+            return BlockTags.create(ResourceLocation.fromNamespaceAndPath(GearedUp.MOD_ID, name));
         }
     }
 
@@ -27,11 +36,6 @@ public class ModTags {
 
         private static TagKey<Enchantment> createTag(String name) {
             return TagKey.create(Registries.ENCHANTMENT, ResourceLocation.fromNamespaceAndPath(GearedUp.MOD_ID, name));
-            //return ModTags.Enchantments.create(String.valueOf(ResourceLocation.fromNamespaceAndPath(GearedUp.MOD_ID, name)));
         }
-
-//        private static TagKey<Enchantment> create(String name) {
-//            return TagKey.create(Registries.ENCHANTMENT, ResourceLocation.fromNamespaceAndPath(GearedUp.MOD_ID, name));
-//        }
     }
 }

@@ -39,6 +39,13 @@ public class ModCreativeModeTabs {
             pOutput.accept(ModItems.DIAMOND_SCYTHE);
             pOutput.accept(ModItems.NETHERITE_SCYTHE);
 
+            pOutput.accept(ModItems.WOODEN_MATTOCK);
+            pOutput.accept(ModItems.STONE_MATTOCK);
+            pOutput.accept(ModItems.IRON_MATTOCK);
+            pOutput.accept(ModItems.GOLDEN_MATTOCK);
+            pOutput.accept(ModItems.DIAMOND_MATTOCK);
+            pOutput.accept(ModItems.NETHERITE_MATTOCK);
+
         }).build());
     }
 }

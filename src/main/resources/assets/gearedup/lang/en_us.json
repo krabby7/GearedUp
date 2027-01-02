@@ -20,5 +20,13 @@
   "item.gearedup.iron_scythe": "Iron Scythe",
   "item.gearedup.golden_scythe": "Golden Scythe",
   "item.gearedup.diamond_scythe": "Diamond Scythe",
-  "item.gearedup.netherite_scythe": "Netherite Scythe"
+  "item.gearedup.netherite_scythe": "Netherite Scythe",
+
+
+  "item.gearedup.wooden_mattock": "Wooden Mattock",
+  "item.gearedup.stone_mattock": "Stone Mattock",
+  "item.gearedup.iron_mattock": "Iron Mattock",
+  "item.gearedup.golden_mattock": "Golden Mattock",
+  "item.gearedup.diamond_mattock": "Diamond Mattock",
+  "item.gearedup.netherite_mattock": "Netherite Mattock"
 }
